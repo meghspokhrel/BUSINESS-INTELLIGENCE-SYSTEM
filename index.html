@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrionPulse - Business Intelligence Hub</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: #151c2e;
+      --accent-blue: #00f0ff;
+      --accent-purple: #7000ff;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #232d42;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    aside {
+      width: 260px;
+      background: #0f1423;
+      border-right: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--card-bg);
+      color: var(--accent-blue);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 2.5rem;
+      overflow-y: auto;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+    }
+
+    /* Metric Summary Grid */
+    .metrics-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .metric-card h4 {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .metric-card .val {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .metric-card .trend {
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+      color: #10b981; /* Green for positive */
+    }
+
+    /* Systems Grid (4 Pillars) */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .system-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .system-card h3 {
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      color: var(--accent-blue);
+    }
+
+    .system-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .tool-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tool-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .action-btn {
+      margin-top: auto;
+      padding: 0.6rem 1rem;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="brand">ORIONPULSE</div>
+    <nav>
+      <a href="#" class="active">Overview Hub</a>
+      <a href="#branding">Branding & Reach</a>
+      <a href="#growth">Product Growth</a>
+      <a href="#acquisition">Acquisition Funnel</a>
+      <a href="#revenue">Revenue Intelligence</a>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main>
+    <header>
+      <h1>Business Intelligence Suite</h1>
+      <p>Unified BI ecosystem mapped to OrionPulse strategic objectives.</p>
+    </header>
+
+    <!-- Top-Level KPIs -->
+    <section class="metrics-summary">
+      <div class="metric-card">
+        <h4>Share of Voice</h4>
+        <div class="val">24.8%</div>
+        <div class="trend">+3.2% vs last month</div>
+      </div>
+      <div class="metric-card">
+        <h4>Monthly Active Users</h4>
+        <div class="val">142.5K</div>
+        <div class="trend">+12.4% vs last month</div>
+      </div>
+      <div class="metric-card">
+        <h4>CAC (Customer Acq. Cost)</h4>
+        <div class="val">$48.20</div>
+        <div class="trend" style="color: #f59e0b;">-2.1% vs target</div>
+      </div>
+      <div class="metric-card">
+        <h4>ARR (Annual Recurring)</h4>
+        <div class="val">$1.24M</div>
+        <div class="trend">+18.5% QoQ</div>
+      </div>
+    </section>
+
+    <!-- BI Systems Architecture -->
+    <section class="systems-grid">
+      
+      <!-- System 1: Branding -->
+      <div class="system-card" id="branding">
+        <h3>1. Brand Intelligence</h3>
+        <p>Monitors sentiment, organic reach, social listening, and OrionPulse market perception.</p>
+        <div class="tool-list">
+          <span class="tool-tag">Brand24</span>
+          <span class="tool-tag">Sprout Social</span>
+          <span class="tool-tag">Google Trends</span>
+        </div>
+        <a href="#" class="action-btn">Launch Brand Analytics</a>
+      </div>
+
+      <!-- System 2: Growth -->
+      <div class="system-card" id="growth">
+        <h3>2. Product & User Growth</h3>
+        <p>Tracks user behavior, product telemetry, churn drivers, and feature engagement patterns.</p>
+        <div class="tool-list">
+          <span class="tool-tag">Mixpanel</span>
+          <span class="tool-tag">Amplitude</span>
+          <span class="tool-tag">PostHog</span>
+        </div>
+        <a href="#" class="action-btn">Launch Growth Analytics</a>
+      </div>
+
+      <!-- System 3: Acquisition -->
+      <div class="system-card" id="acquisition">
+        <h3>3. Customer Acquisition</h3>
+        <p>Evaluates multi-touch attribution, ad spend efficiency, funnel conversion, and lead flow.</p>
+        <div class="tool-list">
+          <span class="tool-tag">GA4</span>
+          <span class="tool-tag">HubSpot CRM</span>
+          <span class="tool-tag">Singular</span>
+        </div>
+        <a href="#" class="action-btn">Launch Acquisition Funnel</a>
+      </div>
+
+      <!-- System 4: Revenue -->
+      <div class="system-card" id="revenue">
+        <h3>4. Revenue & Monetization</h3>
+        <p>Real-time tracking of LTV, expansion revenue, net retention, and payment processing performance.</p>
+        <div class="tool-list">
+          <span class="tool-tag">Stripe Analytics</span>
+          <span class="tool-tag">Baremetrics</span>
+          <span class="tool-tag">Tableau / PowerBI</span>
+        </div>
+        <a href="#" class="action-btn">Launch Revenue Dashboard</a>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>
+
